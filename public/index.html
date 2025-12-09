@@ -47,90 +47,186 @@
 
     body {
       font-family: 'Noto Sans JP', sans-serif;
-      background: linear-gradient(180deg, #EFF6FF 0%, #F9FAFB 100%);
+      background: var(--gray-50);
       min-height: 100vh;
       color: var(--gray-800);
       line-height: 1.6;
     }
 
-    .app {
-      max-width: 430px;
-      margin: 0 auto;
+    /* ===== Global Navigation ===== */
+    .global-nav {
       background: white;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    /* Header */
-    .header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      padding: 20px 20px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .header::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 200px;
-      height: 200px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 50%;
-    }
-
-    .header::after {
-      content: '';
-      position: absolute;
-      bottom: -30%;
-      left: -10%;
-      width: 150px;
-      height: 150px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 50%;
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
     }
 
     .logo {
       font-family: 'Zen Maru Gothic', sans-serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
-      color: white;
+      color: var(--gray-800);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
     }
 
     .logo-icon {
-      width: 36px;
-      height: 36px;
-      background: white;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
+      color: white;
     }
 
-    .header-subtitle {
-      color: rgba(255,255,255,0.9);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: var(--gray-600);
+      text-decoration: none;
       font-size: 14px;
-      margin-top: 8px;
-      margin-left: 44px;
+      font-weight: 500;
+      transition: color 0.2s;
     }
 
-    /* Search Box */
-    .search-container {
-      margin: -50px 20px 20px;
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn-outline {
+      background: white;
+      border: 2px solid var(--gray-200);
+      color: var(--gray-700);
+    }
+
+    .nav-btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-btn-primary {
+      background: var(--primary);
+      border: none;
+      color: white;
+    }
+
+    .nav-btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ===== Main Container ===== */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      margin-bottom: 40px;
       position: relative;
-      z-index: 10;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: 20%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .hero-text {
+      flex: 1;
+      color: white;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .hero-search {
+      flex: 1;
+      max-width: 480px;
     }
 
     .search-box {
       background: white;
       border-radius: var(--radius-xl);
-      padding: 20px;
+      padding: 24px;
       box-shadow: var(--shadow-xl);
     }
 
@@ -138,16 +234,17 @@
       font-size: 15px;
       font-weight: 600;
       color: var(--gray-700);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .search-input-wrapper {
       position: relative;
+      margin-bottom: 16px;
     }
 
     .search-input {
       width: 100%;
-      padding: 14px 16px 14px 44px;
+      padding: 16px 16px 16px 48px;
       border: 2px solid var(--gray-200);
       border-radius: var(--radius-lg);
       font-size: 16px;
@@ -169,7 +266,7 @@
 
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 16px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--gray-400);
@@ -178,16 +275,15 @@
 
     .date-filter {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .date-chip {
-      padding: 8px 14px;
+      padding: 10px 18px;
       background: var(--gray-100);
       border-radius: var(--radius-full);
-      font-size: 13px;
+      font-size: 14px;
       color: var(--gray-600);
       cursor: pointer;
       transition: all 0.2s;
@@ -204,21 +300,40 @@
       color: white;
     }
 
-    /* Section */
+    .search-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border: none;
+      border-radius: var(--radius-lg);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.2s;
+    }
+
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ===== Section ===== */
     .section {
-      padding: 0 20px;
-      margin-bottom: 24px;
+      margin-bottom: 40px;
     }
 
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 24px;
     }
 
     .section-title {
-      font-size: 18px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--gray-800);
     }
@@ -228,86 +343,104 @@
       color: var(--primary);
       text-decoration: none;
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    /* Instructor Card */
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Instructor Cards Grid ===== */
+    .instructor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
     .instructor-card {
       background: white;
       border-radius: var(--radius-xl);
-      padding: 16px;
+      overflow: hidden;
       box-shadow: var(--shadow-md);
-      margin-bottom: 16px;
       cursor: pointer;
       transition: all 0.3s;
       border: 2px solid transparent;
     }
 
     .instructor-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
       border-color: var(--primary-light);
     }
 
-    .instructor-card:active {
-      transform: scale(0.98);
-    }
-
-    .card-top {
-      display: flex;
-      gap: 14px;
-    }
-
-    .avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: var(--radius-lg);
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .avatar-placeholder {
-      width: 72px;
-      height: 72px;
-      border-radius: var(--radius-lg);
+    .card-image {
+      height: 180px;
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      flex-shrink: 0;
+      font-size: 64px;
+      position: relative;
     }
 
-    .card-info {
-      flex: 1;
-      min-width: 0;
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--success);
+      color: white;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .card-body {
+      padding: 20px;
     }
 
     .instructor-name {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--gray-800);
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .instructor-tagline {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--gray-500);
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      min-height: 44px;
     }
 
     .rating {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       font-size: 14px;
+      margin-bottom: 16px;
     }
 
     .rating-star {
       color: var(--warning);
+      font-size: 16px;
     }
 
     .rating-score {
@@ -317,18 +450,18 @@
 
     .rating-count {
       color: var(--gray-400);
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .tags {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-bottom: 16px;
     }
 
     .tag {
-      padding: 4px 10px;
+      padding: 6px 12px;
       background: var(--gray-100);
       border-radius: var(--radius-full);
       font-size: 12px;
@@ -345,42 +478,40 @@
       color: #059669;
     }
 
-    .card-bottom {
+    .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
-      padding-top: 14px;
+      padding-top: 16px;
       border-top: 1px solid var(--gray-100);
     }
 
     .price {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--secondary);
     }
 
     .price-unit {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 400;
       color: var(--gray-500);
     }
 
-    .availability {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--success);
-      font-weight: 500;
+    .card-btn {
+      padding: 10px 20px;
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius-md);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .availability-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--success);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
+    .card-btn:hover {
+      background: var(--primary-dark);
     }
 
     @keyframes pulse {
@@ -388,150 +519,124 @@
       50% { opacity: 0.5; }
     }
 
-    /* Profile Screen */
+    /* ===== Screen Transitions ===== */
     .screen {
       display: none;
-      animation: slideIn 0.3s ease;
     }
 
     .screen.active {
       display: block;
+      animation: fadeIn 0.3s ease;
     }
 
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
-    .profile-header {
-      position: relative;
-      padding: 60px 20px 20px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    }
-
-    .back-btn {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      width: 40px;
-      height: 40px;
-      background: rgba(255,255,255,0.2);
-      border: none;
-      border-radius: var(--radius-md);
-      color: white;
-      font-size: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-    }
-
-    .back-btn:hover {
-      background: rgba(255,255,255,0.3);
+    /* ===== Profile Screen ===== */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      align-items: start;
     }
 
     .profile-main {
-      display: flex;
-      gap: 16px;
-      align-items: flex-end;
+      background: white;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
     }
 
-    .profile-avatar {
-      width: 100px;
-      height: 100px;
-      border-radius: var(--radius-xl);
-      border: 4px solid white;
-      box-shadow: var(--shadow-lg);
+    .profile-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 32px;
+      color: white;
+      display: flex;
+      gap: 24px;
+      align-items: center;
     }
 
     .profile-avatar-placeholder {
-      width: 100px;
-      height: 100px;
+      width: 120px;
+      height: 120px;
       border-radius: var(--radius-xl);
       border: 4px solid white;
-      box-shadow: var(--shadow-lg);
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
+      font-size: 48px;
+      flex-shrink: 0;
     }
 
-    .profile-info {
-      color: white;
-      padding-bottom: 8px;
-    }
-
-    .profile-name {
-      font-size: 24px;
+    .profile-info h1 {
+      font-size: 28px;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .profile-tagline {
-      font-size: 14px;
+      font-size: 16px;
       opacity: 0.9;
+      margin-bottom: 12px;
     }
 
     .profile-rating {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      font-size: 14px;
+      gap: 8px;
+      font-size: 16px;
     }
 
-    /* Profile Content */
     .profile-content {
-      padding: 20px;
+      padding: 32px;
     }
 
     .profile-section {
-      margin-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    .profile-section:last-child {
+      margin-bottom: 0;
     }
 
     .profile-section-title {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--gray-800);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .profile-section-icon {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       background: var(--primary-light);
       border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 16px;
     }
 
     .personality-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
 
     .personality-item {
       background: var(--gray-50);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 16px;
     }
 
     .personality-label {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--gray-500);
       margin-bottom: 4px;
       text-transform: uppercase;
@@ -539,29 +644,42 @@
     }
 
     .personality-value {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--gray-700);
     }
 
     .bio-text {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--gray-600);
       line-height: 1.8;
       background: var(--gray-50);
-      padding: 16px;
+      padding: 20px;
       border-radius: var(--radius-md);
+    }
+
+    /* ===== Booking Sidebar ===== */
+    .booking-sidebar {
+      position: sticky;
+      top: 96px;
+    }
+
+    .booking-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
     }
 
     .price-box {
       background: linear-gradient(135deg, var(--secondary) 0%, #EA580C 100%);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 24px;
       color: white;
+      text-align: center;
     }
 
     .price-main {
-      font-size: 32px;
+      font-size: 36px;
       font-weight: 700;
     }
 
@@ -571,19 +689,23 @@
       margin-top: 4px;
     }
 
-    /* Calendar */
+    .booking-content {
+      padding: 24px;
+    }
+
     .calendar {
       background: white;
       border-radius: var(--radius-lg);
       border: 2px solid var(--gray-200);
       overflow: hidden;
+      margin-bottom: 20px;
     }
 
     .calendar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
       background: var(--gray-50);
       border-bottom: 1px solid var(--gray-200);
     }
@@ -609,18 +731,19 @@
     .calendar-month {
       font-weight: 600;
       color: var(--gray-700);
+      font-size: 14px;
     }
 
     .calendar-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      padding: 12px 8px;
+      padding: 10px 8px;
       background: var(--gray-50);
     }
 
     .weekday {
       text-align: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
       color: var(--gray-500);
     }
@@ -646,10 +769,9 @@
       align-items: center;
       justify-content: center;
       border-radius: var(--radius-sm);
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       transition: all 0.2s;
-      position: relative;
     }
 
     .calendar-day.empty {
@@ -693,7 +815,7 @@
       display: flex;
       justify-content: center;
       gap: 16px;
-      padding: 12px;
+      padding: 10px;
       border-top: 1px solid var(--gray-200);
     }
 
@@ -701,7 +823,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--gray-500);
     }
 
@@ -721,7 +843,7 @@
 
     /* Time Slots */
     .time-slots {
-      margin-top: 16px;
+      margin-bottom: 20px;
     }
 
     .time-slots-title {
@@ -738,11 +860,11 @@
     }
 
     .time-slot {
-      padding: 12px;
+      padding: 12px 8px;
       text-align: center;
       border: 2px solid var(--gray-200);
       border-radius: var(--radius-md);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--gray-600);
       cursor: pointer;
@@ -766,16 +888,6 @@
       cursor: not-allowed;
     }
 
-    /* CTA Button */
-    .cta-container {
-      position: sticky;
-      bottom: 0;
-      padding: 16px 20px;
-      background: white;
-      border-top: 1px solid var(--gray-200);
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-    }
-
     .cta-btn {
       width: 100%;
       padding: 16px;
@@ -783,7 +895,7 @@
       border: none;
       border-radius: var(--radius-lg);
       color: white;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -794,48 +906,66 @@
       gap: 8px;
     }
 
-    .cta-btn:hover {
+    .cta-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: var(--shadow-lg);
-    }
-
-    .cta-btn:active {
-      transform: scale(0.98);
     }
 
     .cta-btn:disabled {
       background: var(--gray-300);
       cursor: not-allowed;
-      transform: none;
     }
 
-    /* Confirm Screen */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray-600);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--primary);
+    }
+
+    /* ===== Confirm Screen ===== */
+    .confirm-layout {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
     .confirm-header {
-      background: var(--gray-50);
-      padding: 60px 20px 20px;
       text-align: center;
+      margin-bottom: 32px;
     }
 
     .confirm-icon {
-      width: 64px;
-      height: 64px;
+      width: 72px;
+      height: 72px;
       background: var(--primary-light);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 16px;
-      font-size: 28px;
+      margin: 0 auto 20px;
+      font-size: 32px;
     }
 
     .confirm-title {
-      font-size: 20px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--gray-800);
     }
 
-    .confirm-content {
-      padding: 20px;
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
     }
 
     .confirm-card {
@@ -843,11 +973,14 @@
       border-radius: var(--radius-lg);
       border: 2px solid var(--gray-200);
       overflow: hidden;
-      margin-bottom: 16px;
+    }
+
+    .confirm-card.full-width {
+      grid-column: 1 / -1;
     }
 
     .confirm-card-header {
-      padding: 16px;
+      padding: 16px 20px;
       background: var(--gray-50);
       border-bottom: 1px solid var(--gray-200);
       font-weight: 600;
@@ -856,36 +989,30 @@
     }
 
     .confirm-card-body {
-      padding: 16px;
+      padding: 20px;
     }
 
     .confirm-instructor {
       display: flex;
-      gap: 12px;
+      gap: 16px;
       align-items: center;
     }
 
-    .confirm-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-md);
-    }
-
     .confirm-avatar-placeholder {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: var(--radius-md);
       background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 28px;
     }
 
     .confirm-detail {
       display: flex;
       justify-content: space-between;
-      padding: 12px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--gray-100);
     }
 
@@ -907,10 +1034,10 @@
     .confirm-total {
       display: flex;
       justify-content: space-between;
-      padding: 16px;
+      padding: 20px;
       background: var(--primary-light);
       border-radius: var(--radius-md);
-      margin-top: 8px;
+      margin-top: 12px;
     }
 
     .confirm-total-label {
@@ -919,20 +1046,20 @@
     }
 
     .confirm-total-value {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--primary-dark);
     }
 
     .message-input {
       width: 100%;
-      padding: 14px;
+      padding: 16px;
       border: 2px solid var(--gray-200);
       border-radius: var(--radius-md);
       font-size: 14px;
       font-family: inherit;
       resize: none;
-      min-height: 100px;
+      min-height: 120px;
     }
 
     .message-input:focus {
@@ -941,27 +1068,51 @@
     }
 
     .message-hint {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--gray-400);
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
-    /* Success Screen */
-    .success-screen {
-      padding: 60px 20px;
+    .confirm-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .confirm-actions .cta-btn {
+      flex: 1;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 2px solid var(--gray-300);
+      color: var(--gray-600);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gray-400);
+      background: var(--gray-50);
+    }
+
+    /* ===== Success Screen ===== */
+    .success-layout {
+      max-width: 600px;
+      margin: 0 auto;
       text-align: center;
+      padding: 60px 0;
     }
 
     .success-icon {
-      width: 100px;
-      height: 100px;
+      width: 120px;
+      height: 120px;
       background: var(--success-light);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 24px;
-      font-size: 48px;
+      margin: 0 auto 32px;
+      font-size: 56px;
+      color: var(--success);
       animation: successPop 0.5s ease;
     }
 
@@ -972,438 +1123,589 @@
     }
 
     .success-title {
-      font-size: 24px;
+      font-size: 32px;
       font-weight: 700;
       color: var(--gray-800);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .success-message {
-      font-size: 14px;
+      font-size: 16px;
       color: var(--gray-500);
-      margin-bottom: 32px;
+      margin-bottom: 40px;
       line-height: 1.8;
     }
 
     .success-details {
-      background: var(--gray-50);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
       text-align: left;
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
 
     .success-detail {
       display: flex;
-      gap: 12px;
-      padding: 10px 0;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .success-detail:last-child {
+      border-bottom: none;
     }
 
     .success-detail-icon {
-      width: 24px;
-      color: var(--primary);
+      width: 40px;
+      height: 40px;
+      background: var(--primary-light);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .success-detail-label {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-bottom: 4px;
+    }
+
+    .success-detail-value {
+      font-weight: 600;
+      color: var(--gray-800);
     }
 
     .home-btn {
-      padding: 14px 32px;
+      padding: 16px 48px;
       background: var(--gray-800);
       border: none;
       border-radius: var(--radius-lg);
       color: white;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .home-btn:hover {
+      background: var(--gray-900);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 1024px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-sidebar {
+        position: static;
+      }
+
+      .instructor-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-search {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .nav-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 32px 24px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .instructor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .confirm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+
+      .main-container {
+        padding: 24px 16px;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .personality-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Home Screen -->
-    <div id="homeScreen" class="screen active">
-      <header class="header">
-        <div class="logo">
-          <div class="logo-icon">🚗</div>
-          ドライブメイト
-        </div>
-        <p class="header-subtitle">あなたにぴったりの講師が見つかる</p>
-      </header>
-
-      <div class="search-container">
-        <div class="search-box">
-          <div class="search-title">集合場所を入力</div>
-          <div class="search-input-wrapper">
-            <span class="search-icon">📍</span>
-            <input type="text" class="search-input" placeholder="駅名・地名で検索" value="渋谷駅">
-          </div>
-          <div class="date-filter">
-            <div class="date-chip active">今週末</div>
-            <div class="date-chip">来週</div>
-            <div class="date-chip">日付を選ぶ</div>
-          </div>
-        </div>
+  <!-- Global Navigation -->
+  <nav class="global-nav">
+    <div class="nav-container">
+      <a class="logo" onclick="showHome()">
+        <div class="logo-icon">🚗</div>
+        ドライブメイト
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link">講師を探す</a>
+        <a href="#" class="nav-link">ご利用の流れ</a>
+        <a href="#" class="nav-link">料金について</a>
+        <a href="#" class="nav-link">よくある質問</a>
       </div>
+      <div class="nav-actions">
+        <button class="nav-btn nav-btn-outline">ログイン</button>
+        <button class="nav-btn nav-btn-primary">新規登録</button>
+      </div>
+    </div>
+  </nav>
 
+  <!-- Home Screen -->
+  <div id="homeScreen" class="screen active">
+    <div class="main-container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1 class="hero-title">あなたにぴったりの<br>講師が見つかる</h1>
+            <p class="hero-subtitle">
+              ペーパードライバー講習を、もっと気軽に。<br>
+              経験豊富な講師があなたのペースに合わせて丁寧にサポートします。
+            </p>
+          </div>
+          <div class="hero-search">
+            <div class="search-box">
+              <div class="search-title">集合場所を入力</div>
+              <div class="search-input-wrapper">
+                <span class="search-icon">📍</span>
+                <input type="text" class="search-input" placeholder="駅名・地名で検索" value="渋谷駅">
+              </div>
+              <div class="date-filter">
+                <div class="date-chip active">今週末</div>
+                <div class="date-chip">来週</div>
+                <div class="date-chip">日付を選ぶ</div>
+              </div>
+              <button class="search-btn">講師を検索する →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instructor List -->
       <section class="section">
         <div class="section-header">
-          <h2 class="section-title">渋谷エリアの講師</h2>
-          <a href="#" class="section-link">すべて見る</a>
+          <h2 class="section-title">渋谷エリアのおすすめ講師</h2>
+          <a href="#" class="section-link">すべて見る →</a>
         </div>
 
-        <div class="instructor-card" onclick="showProfile(0)">
-          <div class="card-top">
-            <div class="avatar-placeholder">👨‍🏫</div>
-            <div class="card-info">
+        <div class="instructor-grid">
+          <!-- Instructor 1 -->
+          <div class="instructor-card" onclick="showProfile(0)">
+            <div class="card-image">
+              👨‍🏫
+              <div class="card-badge">
+                <span class="card-badge-dot"></span>
+                今週末空きあり
+              </div>
+            </div>
+            <div class="card-body">
               <div class="instructor-name">田中 健太</div>
               <div class="instructor-tagline">元教習所指導員。緊張しやすい方も安心してください！</div>
               <div class="rating">
                 <span class="rating-star">★</span>
                 <span class="rating-score">4.9</span>
-                <span class="rating-count">(124件)</span>
+                <span class="rating-count">(124件のレビュー)</span>
+              </div>
+              <div class="tags">
+                <span class="tag style">優しく丁寧</span>
+                <span class="tag specialty">車庫入れ</span>
+                <span class="tag specialty">高速道路</span>
+              </div>
+              <div class="card-footer">
+                <div class="price">¥6,500<span class="price-unit">/時間</span></div>
+                <button class="card-btn">詳細を見る</button>
               </div>
             </div>
           </div>
-          <div class="tags">
-            <span class="tag style">優しく丁寧</span>
-            <span class="tag specialty">車庫入れ</span>
-            <span class="tag specialty">高速道路</span>
-          </div>
-          <div class="card-bottom">
-            <div class="price">¥6,500<span class="price-unit">/時間</span></div>
-            <div class="availability">
-              <span class="availability-dot"></span>
-              今週末空きあり
-            </div>
-          </div>
-        </div>
 
-        <div class="instructor-card" onclick="showProfile(1)">
-          <div class="card-top">
-            <div class="avatar-placeholder">👩‍🏫</div>
-            <div class="card-info">
+          <!-- Instructor 2 -->
+          <div class="instructor-card" onclick="showProfile(1)">
+            <div class="card-image">
+              👩‍🏫
+              <div class="card-badge">
+                <span class="card-badge-dot"></span>
+                明日空きあり
+              </div>
+            </div>
+            <div class="card-body">
               <div class="instructor-name">鈴木 美咲</div>
               <div class="instructor-tagline">女性ドライバーの味方！買い物や送迎に特化したレッスン</div>
               <div class="rating">
                 <span class="rating-star">★</span>
                 <span class="rating-score">4.8</span>
-                <span class="rating-count">(89件)</span>
+                <span class="rating-count">(89件のレビュー)</span>
+              </div>
+              <div class="tags">
+                <span class="tag style">褒めて伸ばす</span>
+                <span class="tag specialty">狭い道</span>
+                <span class="tag specialty">基本操作</span>
+              </div>
+              <div class="card-footer">
+                <div class="price">¥5,800<span class="price-unit">/時間</span></div>
+                <button class="card-btn">詳細を見る</button>
               </div>
             </div>
           </div>
-          <div class="tags">
-            <span class="tag style">褒めて伸ばす</span>
-            <span class="tag specialty">狭い道</span>
-            <span class="tag specialty">基本操作</span>
-          </div>
-          <div class="card-bottom">
-            <div class="price">¥5,800<span class="price-unit">/時間</span></div>
-            <div class="availability">
-              <span class="availability-dot"></span>
-              明日空きあり
-            </div>
-          </div>
-        </div>
 
-        <div class="instructor-card" onclick="showProfile(2)">
-          <div class="card-top">
-            <div class="avatar-placeholder">👨‍💼</div>
-            <div class="card-info">
+          <!-- Instructor 3 -->
+          <div class="instructor-card" onclick="showProfile(2)">
+            <div class="card-image">
+              👨‍💼
+              <div class="card-badge">
+                <span class="card-badge-dot"></span>
+                今週空きあり
+              </div>
+            </div>
+            <div class="card-body">
               <div class="instructor-name">佐藤 雄一</div>
               <div class="instructor-tagline">論理的に説明します。なぜそうするのか理解して上達！</div>
               <div class="rating">
                 <span class="rating-star">★</span>
                 <span class="rating-score">4.7</span>
-                <span class="rating-count">(67件)</span>
+                <span class="rating-count">(67件のレビュー)</span>
               </div>
-            </div>
-          </div>
-          <div class="tags">
-            <span class="tag style">論理的に説明</span>
-            <span class="tag specialty">高速道路</span>
-            <span class="tag specialty">夜間走行</span>
-          </div>
-          <div class="card-bottom">
-            <div class="price">¥7,000<span class="price-unit">/時間</span></div>
-            <div class="availability">
-              <span class="availability-dot"></span>
-              今週空きあり
+              <div class="tags">
+                <span class="tag style">論理的に説明</span>
+                <span class="tag specialty">高速道路</span>
+                <span class="tag specialty">夜間走行</span>
+              </div>
+              <div class="card-footer">
+                <div class="price">¥7,000<span class="price-unit">/時間</span></div>
+                <button class="card-btn">詳細を見る</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </div>
+  </div>
 
-    <!-- Profile Screen -->
-    <div id="profileScreen" class="screen">
-      <div class="profile-header">
-        <button class="back-btn" onclick="showHome()">←</button>
+  <!-- Profile Screen -->
+  <div id="profileScreen" class="screen">
+    <div class="main-container">
+      <a class="back-link" onclick="showHome()">← 講師一覧に戻る</a>
+
+      <div class="profile-layout">
+        <!-- Main Content -->
         <div class="profile-main">
-          <div class="profile-avatar-placeholder">👨‍🏫</div>
-          <div class="profile-info">
-            <div class="profile-name">田中 健太</div>
-            <div class="profile-tagline">元教習所指導員 | 指導歴12年</div>
-            <div class="profile-rating">
-              <span>★</span> 4.9 (124件のレビュー)
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="profile-content">
-        <div class="profile-section">
-          <div class="profile-section-title">
-            <div class="profile-section-icon">🙋‍♂️</div>
-            人となり
-          </div>
-          <div class="personality-grid">
-            <div class="personality-item">
-              <div class="personality-label">趣味</div>
-              <div class="personality-value">キャンプ・釣り</div>
-            </div>
-            <div class="personality-item">
-              <div class="personality-label">週末の過ごし方</div>
-              <div class="personality-value">家族とドライブ</div>
-            </div>
-            <div class="personality-item">
-              <div class="personality-label">好きな言葉</div>
-              <div class="personality-value">千里の道も一歩から</div>
-            </div>
-            <div class="personality-item">
-              <div class="personality-label">愛車</div>
-              <div class="personality-value">トヨタ アクア</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="profile-section">
-          <div class="profile-section-title">
-            <div class="profile-section-icon">💬</div>
-            自己紹介
-          </div>
-          <div class="bio-text">
-            教習所で12年間指導員をしていました。ペーパードライバーの方は「怖い」「不安」という気持ちが先に立つと思いますが、大丈夫です！私も最初は運転が苦手でした。<br><br>
-            緊張しやすい方、何度も同じことを聞いてしまう方も大歓迎です。あなたのペースに合わせて、ゆっくり進めていきましょう。
-          </div>
-        </div>
-
-        <div class="profile-section">
-          <div class="profile-section-title">
-            <div class="profile-section-icon">🎯</div>
-            得意分野
-          </div>
-          <div class="tags">
-            <span class="tag specialty">車庫入れ・縦列駐車</span>
-            <span class="tag specialty">高速道路</span>
-            <span class="tag specialty">基本操作復習</span>
-            <span class="tag style">優しく丁寧</span>
-            <span class="tag style">褒めて伸ばす</span>
-          </div>
-        </div>
-
-        <div class="profile-section">
-          <div class="profile-section-title">
-            <div class="profile-section-icon">💰</div>
-            料金
-          </div>
-          <div class="price-box">
-            <div class="price-main">¥6,500<span style="font-size: 16px; font-weight: 400;">/時間</span></div>
-            <div class="price-info">※ 高速道路料金・駐車場代は別途実費</div>
-          </div>
-        </div>
-
-        <div class="profile-section">
-          <div class="profile-section-title">
-            <div class="profile-section-icon">📅</div>
-            空き状況
-          </div>
-          <div class="calendar">
-            <div class="calendar-header">
-              <button class="calendar-nav">◀</button>
-              <div class="calendar-month">2025年1月</div>
-              <button class="calendar-nav">▶</button>
-            </div>
-            <div class="calendar-weekdays">
-              <div class="weekday">日</div>
-              <div class="weekday">月</div>
-              <div class="weekday">火</div>
-              <div class="weekday">水</div>
-              <div class="weekday">木</div>
-              <div class="weekday">金</div>
-              <div class="weekday">土</div>
-            </div>
-            <div class="calendar-days">
-              <div class="calendar-day empty"></div>
-              <div class="calendar-day empty"></div>
-              <div class="calendar-day empty"></div>
-              <div class="calendar-day past">1</div>
-              <div class="calendar-day past">2</div>
-              <div class="calendar-day past">3</div>
-              <div class="calendar-day past">4</div>
-              <div class="calendar-day past">5</div>
-              <div class="calendar-day past">6</div>
-              <div class="calendar-day past">7</div>
-              <div class="calendar-day past">8</div>
-              <div class="calendar-day past">9</div>
-              <div class="calendar-day past">10</div>
-              <div class="calendar-day available" onclick="selectDate(this, 11)">11</div>
-              <div class="calendar-day available" onclick="selectDate(this, 12)">12</div>
-              <div class="calendar-day">13</div>
-              <div class="calendar-day">14</div>
-              <div class="calendar-day limited" onclick="selectDate(this, 15)">15</div>
-              <div class="calendar-day">16</div>
-              <div class="calendar-day available" onclick="selectDate(this, 17)">17</div>
-              <div class="calendar-day available" onclick="selectDate(this, 18)">18</div>
-              <div class="calendar-day available" onclick="selectDate(this, 19)">19</div>
-              <div class="calendar-day">20</div>
-              <div class="calendar-day limited" onclick="selectDate(this, 21)">21</div>
-              <div class="calendar-day">22</div>
-              <div class="calendar-day">23</div>
-              <div class="calendar-day available" onclick="selectDate(this, 24)">24</div>
-              <div class="calendar-day available" onclick="selectDate(this, 25)">25</div>
-              <div class="calendar-day available" onclick="selectDate(this, 26)">26</div>
-              <div class="calendar-day">27</div>
-              <div class="calendar-day limited" onclick="selectDate(this, 28)">28</div>
-              <div class="calendar-day">29</div>
-              <div class="calendar-day">30</div>
-              <div class="calendar-day">31</div>
-            </div>
-            <div class="calendar-legend">
-              <div class="legend-item">
-                <div class="legend-dot available"></div>
-                空きあり
-              </div>
-              <div class="legend-item">
-                <div class="legend-dot limited"></div>
-                残りわずか
+          <div class="profile-header">
+            <div class="profile-avatar-placeholder">👨‍🏫</div>
+            <div class="profile-info">
+              <h1>田中 健太</h1>
+              <div class="profile-tagline">元教習所指導員 | 指導歴12年</div>
+              <div class="profile-rating">
+                <span>★</span> 4.9 (124件のレビュー)
               </div>
             </div>
           </div>
 
-          <div class="time-slots" id="timeSlots" style="display: none;">
-            <div class="time-slots-title">時間を選択 <span id="selectedDateText"></span></div>
-            <div class="time-slot-grid">
-              <div class="time-slot" onclick="selectTime(this)">9:00</div>
-              <div class="time-slot" onclick="selectTime(this)">10:00</div>
-              <div class="time-slot disabled">11:00</div>
-              <div class="time-slot" onclick="selectTime(this)">13:00</div>
-              <div class="time-slot" onclick="selectTime(this)">14:00</div>
-              <div class="time-slot" onclick="selectTime(this)">15:00</div>
+          <div class="profile-content">
+            <div class="profile-section">
+              <div class="profile-section-title">
+                <div class="profile-section-icon">🙋‍♂️</div>
+                人となり
+              </div>
+              <div class="personality-grid">
+                <div class="personality-item">
+                  <div class="personality-label">趣味</div>
+                  <div class="personality-value">キャンプ・釣り</div>
+                </div>
+                <div class="personality-item">
+                  <div class="personality-label">週末の過ごし方</div>
+                  <div class="personality-value">家族とドライブ</div>
+                </div>
+                <div class="personality-item">
+                  <div class="personality-label">好きな言葉</div>
+                  <div class="personality-value">千里の道も一歩から</div>
+                </div>
+                <div class="personality-item">
+                  <div class="personality-label">愛車</div>
+                  <div class="personality-value">トヨタ アクア</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <div class="profile-section-title">
+                <div class="profile-section-icon">💬</div>
+                自己紹介
+              </div>
+              <div class="bio-text">
+                教習所で12年間指導員をしていました。ペーパードライバーの方は「怖い」「不安」という気持ちが先に立つと思いますが、大丈夫です！私も最初は運転が苦手でした。<br><br>
+                緊張しやすい方、何度も同じことを聞いてしまう方も大歓迎です。あなたのペースに合わせて、ゆっくり進めていきましょう。
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <div class="profile-section-title">
+                <div class="profile-section-icon">🎯</div>
+                得意分野
+              </div>
+              <div class="tags">
+                <span class="tag specialty">車庫入れ・縦列駐車</span>
+                <span class="tag specialty">高速道路</span>
+                <span class="tag specialty">基本操作復習</span>
+                <span class="tag style">優しく丁寧</span>
+                <span class="tag style">褒めて伸ばす</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="cta-container">
-        <button class="cta-btn" id="reserveBtn" onclick="showConfirm()" disabled>
-          日時を選択してください
-        </button>
+        <!-- Booking Sidebar -->
+        <div class="booking-sidebar">
+          <div class="booking-card">
+            <div class="price-box">
+              <div class="price-main">¥6,500<span style="font-size: 16px; font-weight: 400;">/時間</span></div>
+              <div class="price-info">※ 高速道路料金・駐車場代は別途実費</div>
+            </div>
+
+            <div class="booking-content">
+              <div class="profile-section-title" style="font-size: 15px; margin-bottom: 12px;">
+                <div class="profile-section-icon" style="width: 28px; height: 28px;">📅</div>
+                空き状況を確認
+              </div>
+
+              <div class="calendar">
+                <div class="calendar-header">
+                  <button class="calendar-nav">◀</button>
+                  <div class="calendar-month">2025年1月</div>
+                  <button class="calendar-nav">▶</button>
+                </div>
+                <div class="calendar-weekdays">
+                  <div class="weekday">日</div>
+                  <div class="weekday">月</div>
+                  <div class="weekday">火</div>
+                  <div class="weekday">水</div>
+                  <div class="weekday">木</div>
+                  <div class="weekday">金</div>
+                  <div class="weekday">土</div>
+                </div>
+                <div class="calendar-days">
+                  <div class="calendar-day empty"></div>
+                  <div class="calendar-day empty"></div>
+                  <div class="calendar-day empty"></div>
+                  <div class="calendar-day past">1</div>
+                  <div class="calendar-day past">2</div>
+                  <div class="calendar-day past">3</div>
+                  <div class="calendar-day past">4</div>
+                  <div class="calendar-day past">5</div>
+                  <div class="calendar-day past">6</div>
+                  <div class="calendar-day past">7</div>
+                  <div class="calendar-day past">8</div>
+                  <div class="calendar-day past">9</div>
+                  <div class="calendar-day past">10</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 11)">11</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 12)">12</div>
+                  <div class="calendar-day">13</div>
+                  <div class="calendar-day">14</div>
+                  <div class="calendar-day limited" onclick="selectDate(this, 15)">15</div>
+                  <div class="calendar-day">16</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 17)">17</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 18)">18</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 19)">19</div>
+                  <div class="calendar-day">20</div>
+                  <div class="calendar-day limited" onclick="selectDate(this, 21)">21</div>
+                  <div class="calendar-day">22</div>
+                  <div class="calendar-day">23</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 24)">24</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 25)">25</div>
+                  <div class="calendar-day available" onclick="selectDate(this, 26)">26</div>
+                  <div class="calendar-day">27</div>
+                  <div class="calendar-day limited" onclick="selectDate(this, 28)">28</div>
+                  <div class="calendar-day">29</div>
+                  <div class="calendar-day">30</div>
+                  <div class="calendar-day">31</div>
+                </div>
+                <div class="calendar-legend">
+                  <div class="legend-item">
+                    <div class="legend-dot available"></div>
+                    空きあり
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-dot limited"></div>
+                    残りわずか
+                  </div>
+                </div>
+              </div>
+
+              <div class="time-slots" id="timeSlots" style="display: none;">
+                <div class="time-slots-title">時間を選択 <span id="selectedDateText"></span></div>
+                <div class="time-slot-grid">
+                  <div class="time-slot" onclick="selectTime(this)">9:00</div>
+                  <div class="time-slot" onclick="selectTime(this)">10:00</div>
+                  <div class="time-slot disabled">11:00</div>
+                  <div class="time-slot" onclick="selectTime(this)">13:00</div>
+                  <div class="time-slot" onclick="selectTime(this)">14:00</div>
+                  <div class="time-slot" onclick="selectTime(this)">15:00</div>
+                </div>
+              </div>
+
+              <button class="cta-btn" id="reserveBtn" onclick="showConfirm()" disabled>
+                日時を選択してください
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <!-- Confirm Screen -->
-    <div id="confirmScreen" class="screen">
-      <div class="confirm-header">
-        <button class="back-btn" onclick="showProfile(0)">←</button>
-        <div class="confirm-icon">📋</div>
-        <div class="confirm-title">予約内容の確認</div>
-      </div>
+  <!-- Confirm Screen -->
+  <div id="confirmScreen" class="screen">
+    <div class="main-container">
+      <a class="back-link" onclick="showProfile(0)">← 講師プロフィールに戻る</a>
 
-      <div class="confirm-content">
-        <div class="confirm-card">
-          <div class="confirm-card-header">👨‍🏫 講師</div>
-          <div class="confirm-card-body">
-            <div class="confirm-instructor">
-              <div class="confirm-avatar-placeholder">👨‍🏫</div>
-              <div>
-                <div style="font-weight: 600;">田中 健太</div>
-                <div style="font-size: 13px; color: var(--gray-500);">★ 4.9 | 優しく丁寧</div>
+      <div class="confirm-layout">
+        <div class="confirm-header">
+          <div class="confirm-icon">📋</div>
+          <h1 class="confirm-title">予約内容の確認</h1>
+        </div>
+
+        <div class="confirm-grid">
+          <div class="confirm-card">
+            <div class="confirm-card-header">👨‍🏫 講師</div>
+            <div class="confirm-card-body">
+              <div class="confirm-instructor">
+                <div class="confirm-avatar-placeholder">👨‍🏫</div>
+                <div>
+                  <div style="font-weight: 600; font-size: 16px;">田中 健太</div>
+                  <div style="font-size: 14px; color: var(--gray-500);">★ 4.9 | 優しく丁寧</div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="confirm-card">
-          <div class="confirm-card-header">📅 予約詳細</div>
-          <div class="confirm-card-body">
-            <div class="confirm-detail">
-              <span class="confirm-label">日時</span>
-              <span class="confirm-value" id="confirmDateTime">2025年1月11日（土）10:00〜</span>
+          <div class="confirm-card">
+            <div class="confirm-card-header">📅 予約詳細</div>
+            <div class="confirm-card-body">
+              <div class="confirm-detail">
+                <span class="confirm-label">日時</span>
+                <span class="confirm-value" id="confirmDateTime">2025年1月11日（土）10:00〜</span>
+              </div>
+              <div class="confirm-detail">
+                <span class="confirm-label">講習時間</span>
+                <span class="confirm-value">2時間</span>
+              </div>
+              <div class="confirm-detail">
+                <span class="confirm-label">集合場所</span>
+                <span class="confirm-value">渋谷駅 ハチ公前</span>
+              </div>
             </div>
-            <div class="confirm-detail">
-              <span class="confirm-label">講習時間</span>
-              <span class="confirm-value">2時間</span>
+          </div>
+
+          <div class="confirm-card full-width">
+            <div class="confirm-card-header">💰 料金</div>
+            <div class="confirm-card-body">
+              <div class="confirm-detail">
+                <span class="confirm-label">基本料金（2時間）</span>
+                <span class="confirm-value">¥13,000</span>
+              </div>
+              <div class="confirm-detail">
+                <span class="confirm-label">出張費</span>
+                <span class="confirm-value">¥0</span>
+              </div>
+              <div class="confirm-total">
+                <span class="confirm-total-label">合計（税込）</span>
+                <span class="confirm-total-value">¥13,000</span>
+              </div>
             </div>
-            <div class="confirm-detail">
-              <span class="confirm-label">集合場所</span>
-              <span class="confirm-value">渋谷駅 ハチ公前</span>
+          </div>
+
+          <div class="confirm-card full-width">
+            <div class="confirm-card-header">✉️ 講師へのメッセージ（任意）</div>
+            <div class="confirm-card-body">
+              <textarea class="message-input" placeholder="例）5年ぶりの運転で不安です。車庫入れを重点的に教えてほしいです。"></textarea>
+              <div class="message-hint">※ 不安なことや練習したい内容を伝えると、講師が準備しやすくなります</div>
             </div>
           </div>
         </div>
 
-        <div class="confirm-card">
-          <div class="confirm-card-header">💰 料金</div>
-          <div class="confirm-card-body">
-            <div class="confirm-detail">
-              <span class="confirm-label">基本料金（2時間）</span>
-              <span class="confirm-value">¥13,000</span>
-            </div>
-            <div class="confirm-detail">
-              <span class="confirm-label">出張費</span>
-              <span class="confirm-value">¥0</span>
-            </div>
-            <div class="confirm-total">
-              <span class="confirm-total-label">合計（税込）</span>
-              <span class="confirm-total-value">¥13,000</span>
-            </div>
-          </div>
+        <div class="confirm-actions">
+          <button class="cta-btn btn-outline" onclick="showProfile(0)">戻る</button>
+          <button class="cta-btn" onclick="showSuccess()">
+            予約リクエストを送信 →
+          </button>
         </div>
-
-        <div class="confirm-card">
-          <div class="confirm-card-header">✉️ 講師へのメッセージ（任意）</div>
-          <div class="confirm-card-body">
-            <textarea class="message-input" placeholder="例）5年ぶりの運転で不安です。車庫入れを重点的に教えてほしいです。"></textarea>
-            <div class="message-hint">※ 不安なことや練習したい内容を伝えると、講師が準備しやすくなります</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cta-container">
-        <button class="cta-btn" onclick="showSuccess()">
-          予約リクエストを送信 →
-        </button>
       </div>
     </div>
+  </div>
 
-    <!-- Success Screen -->
-    <div id="successScreen" class="screen">
-      <div class="success-screen">
+  <!-- Success Screen -->
+  <div id="successScreen" class="screen">
+    <div class="main-container">
+      <div class="success-layout">
         <div class="success-icon">✓</div>
-        <div class="success-title">予約リクエストを送信しました！</div>
-        <div class="success-message">
+        <h1 class="success-title">予約リクエストを送信しました！</h1>
+        <p class="success-message">
           講師からの確認連絡をお待ちください。<br>
           通常24時間以内にご連絡いたします。
-        </div>
+        </p>
 
         <div class="success-details">
           <div class="success-detail">
             <div class="success-detail-icon">👨‍🏫</div>
             <div>
-              <div style="font-size: 12px; color: var(--gray-500);">講師</div>
-              <div style="font-weight: 500;">田中 健太</div>
+              <div class="success-detail-label">講師</div>
+              <div class="success-detail-value">田中 健太</div>
             </div>
           </div>
           <div class="success-detail">
             <div class="success-detail-icon">📅</div>
             <div>
-              <div style="font-size: 12px; color: var(--gray-500);">日時</div>
-              <div style="font-weight: 500;" id="successDateTime">2025年1月11日（土）10:00〜</div>
+              <div class="success-detail-label">日時</div>
+              <div class="success-detail-value" id="successDateTime">2025年1月11日（土）10:00〜</div>
             </div>
           </div>
           <div class="success-detail">
             <div class="success-detail-icon">📍</div>
             <div>
-              <div style="font-size: 12px; color: var(--gray-500);">集合場所</div>
-              <div style="font-weight: 500;">渋谷駅 ハチ公前</div>
+              <div class="success-detail-label">集合場所</div>
+              <div class="success-detail-value">渋谷駅 ハチ公前</div>
             </div>
           </div>
         </div>
@@ -1421,6 +1723,7 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('homeScreen').classList.add('active');
       resetSelection();
+      window.scrollTo(0, 0);
     }
 
     function showProfile(index) {
@@ -1451,25 +1754,29 @@
         }
       });
 
-      element.dataset.originalClass = element.classList.contains('available') ? 'available' : 
+      element.dataset.originalClass = element.classList.contains('available') ? 'available' :
                                        element.classList.contains('limited') ? 'limited' : '';
       element.classList.remove('available', 'limited');
       element.classList.add('selected');
-      
+
       selectedDate = day;
       document.getElementById('timeSlots').style.display = 'block';
       document.getElementById('selectedDateText').textContent = `（1月${day}日）`;
-      
+
+      // Reset time selection when date changes
+      document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+      selectedTime = null;
+
       updateButton();
     }
 
     function selectTime(element) {
       if (element.classList.contains('disabled')) return;
-      
+
       document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
       element.classList.add('selected');
       selectedTime = element.textContent;
-      
+
       updateButton();
     }
 
@@ -1478,7 +1785,7 @@
       if (selectedDate && selectedTime) {
         btn.disabled = false;
         btn.textContent = `1月${selectedDate}日 ${selectedTime}〜 で予約する →`;
-        
+
         const dateText = `2025年1月${selectedDate}日（${getDayOfWeek(selectedDate)}）${selectedTime}〜`;
         document.getElementById('confirmDateTime').textContent = dateText;
         document.getElementById('successDateTime').textContent = dateText;
