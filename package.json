@@ -1,0 +1,17 @@
+{
+  "name": "drivemate-prototype",
+  "version": "1.0.0",
+  "description": "ペーパードライバー講習マッチングサービス - UIプロトタイプ",
+  "scripts": {
+    "dev": "npx serve public",
+    "start": "npx serve public"
+  },
+  "keywords": [
+    "driving",
+    "lesson",
+    "matching",
+    "prototype"
+  ],
+  "author": "",
+  "license": "MIT"
+}
